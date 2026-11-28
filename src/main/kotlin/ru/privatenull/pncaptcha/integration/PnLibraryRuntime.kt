@@ -5,12 +5,11 @@ import org.pnfolder.pnlibrary.api.diagnostics.report.DiagnosticContainer
 import org.pnfolder.pnlibrary.api.logging.PnLogger
 import org.pnfolder.pnlibrary.api.plugin.ModuleContext
 import org.pnfolder.pnlibrary.api.plugin.PluginRegistration
-import org.pnfolder.pnlibrary.api.remote.PolicyErrorAction
+import org.pnfolder.pnlibrary.api.remote.result.PolicyErrorAction
 import org.pnfolder.pnlibrary.api.remote.RemotePolicySettings
 import org.pnfolder.pnlibrary.api.runtime.PnLibrary
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryIdentity
 import org.pnfolder.pnlibrary.api.runtime.PnLibraryProvider
-import org.pnfolder.pnlibrary.api.updates.product.UpdateChannel
 import org.slf4j.Logger
 import ru.privatenull.pncaptcha.log.Log
 import java.nio.file.Path
@@ -41,7 +40,6 @@ class PnLibraryRuntime private constructor(
                         RemotePolicySettings.builder()
                             .source(POLICY_SOURCE)
                             .onError(PolicyErrorAction.KEEP_RUNNING)
-                            .support(PnLibraryIdentity.SUPPORT_URL)
                             .build(),
                     )
                     .diagnostics(
@@ -57,8 +55,6 @@ class PnLibraryRuntime private constructor(
                     )
                     .updates(UPDATE_OWNER, UPDATE_REPOSITORY) { updater ->
                         updater
-                            .channel(UpdateChannel.STABLE)
-                            .automaticDownload(false)
                             .artifact("(?i)^pnCaptcha-[0-9].*\\.jar$", 17)
                     }
                 // bStats-проект 35047; ключа FastStats у pnCaptcha пока нет.
