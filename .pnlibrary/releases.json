@@ -3,6 +3,29 @@
   "product": "pncaptcha",
   "releases": [
     {
+      "version": "1.3.3",
+      "channel": "stable",
+      "description": "Подключение к pnLibrary 0.1.0-dev.10.",
+      "changelogUrl": "https://github.com/PnFolder/pnCaptcha/blob/main/.pnlibrary/changelogs/1.3.3.md",
+      "publishedAt": "2026-12-01T16:58:13Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnCaptcha-1.3.3-velocity-java21.jar",
+          "platform": "VELOCITY",
+          "java": {
+            "minimum": 21
+          },
+          "url": "https://github.com/PnFolder/pnCaptcha/releases/download/v1.3.3/pnCaptcha-1.3.3-velocity-java21.jar",
+          "sha256": "25f54e6bfdcf7ba91765c96a47d6d2ece596618bbe23a034dd85951e664f9369",
+          "size": 2889626
+        }
+      ]
+    },
+    {
       "version": "1.3.2",
       "channel": "stable",
       "description": "Переход на pnLibrary 0.1.0-dev.7 (API 3): нужна новая библиотека; плагин не будет обновляться на старой.",
